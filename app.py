@@ -82,7 +82,7 @@ if df is not None and not df.empty:
 # Check if the report has been generated to offer a download
 if pr is not None:
     with st.sidebar:
-        st.header('***4. Download Report')
+        st.header('4. Download Report')
         # Generate the HTML report and encode it
         export = pr.to_html()
         # Download button for the report
