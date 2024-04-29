@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 from pandas_profiling import ProfileReport
+from pandas_profiling import ProfileReport
 from streamlit_pandas_profiling import st_profile_report
 
 # Display a logo from a URL or local path at the top of the sidebar
@@ -77,6 +78,23 @@ if df is not None and not df.empty:
         
         # Display the report within the app
         st_profile_report(pr)
+
+# Check if the report has been generated to offer a download
+if pr is not None:
+    with st.sidebar:
+        st.header('***4. Download Report')
+        # Generate the HTML report and encode it
+        export = pr.to_html()
+        # Download button for the report
+        st.download_button(
+            label="Download Full Report",
+            data=export.encode('utf-8'),
+            file_name='profile_report.html',
+            mime='text/html',
+            key='download_html_report'
+        )
+
+st.info('Please follow the instructions in the sidebar to customise and generate your EDA Report.')
 
 # Check if the report has been generated to offer a download
 if pr is not None:
