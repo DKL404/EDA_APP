@@ -38,25 +38,30 @@ if df is not None and not df.empty:
 if df is not None and not df.empty:
     with st.sidebar.header('2. Clean your data'):
         if st.sidebar.checkbox('Remove duplicates'):
+            original_count = len(df)
             df.drop_duplicates(inplace=True)
-            st.sidebar.success("Duplicates removed!")
+            new_count = len(df)
+            st.sidebar.success(f"Duplicates removed! {original_count - new_count} rows dropped")
+            st.write("Updated Data Head:", df.head())  # Display updated head
+            st.write("Updated Data Tail:", df.tail())  # Display updated tail
+
         if st.sidebar.checkbox('Drop NA rows'):
+            original_count = len(df)
             df.dropna(inplace=True)
-            st.sidebar.success("Missing values dropped!")
+            new_count = len(df)
+            st.sidebar.success(f"Missing values dropped! {original_count - new_count} rows dropped")
+            st.write("Updated Data Head:", df.head())  # Display updated head
+            st.write("Updated Data Tail:", df.tail())  # Display updated tail
+
         if st.sidebar.checkbox('Convert data types'):
             column_to_convert = st.sidebar.selectbox('Select column to convert', df.columns, key='col_to_convert')
             new_type = st.sidebar.selectbox('Select new type', ['datetime', 'float', 'int', 'str'], key='new_type')
             if st.sidebar.button('Convert', key='convert'):
                 try:
-                    if new_type == 'datetime':
-                        df[column_to_convert] = pd.to_datetime(df[column_to_convert], errors='coerce')
-                    elif new_type == 'float':
-                        df[column_to_convert] = df[column_to_convert].astype(float)
-                    elif new_type == 'int':
-                        df[column_to_convert] = df[column_to_convert].astype(int)
-                    elif new_type == 'str':
-                        df[column_to_convert] = df[column_to_convert].astype(str)
+                    df[column_to_convert] = df[column_to_convert].astype(new_type)
                     st.sidebar.success(f"Column '{column_to_convert}' converted to {new_type}!")
+                    st.write("Updated Data Head:", df.head())  # Display updated head
+                    st.write("Updated Data Tail:", df.tail())  # Display updated tail
                 except Exception as e:
                     st.sidebar.error(f"Error converting column: {e}")
 
