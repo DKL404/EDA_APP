@@ -42,8 +42,8 @@ if df is not None and not df.empty:
             df.drop_duplicates(inplace=True)
             new_count = len(df)
             st.sidebar.success(f"Duplicates removed! {original_count - new_count} rows dropped")
-st.write("Updated Data Head:", df.head())  # Display updated head
-st.write("Updated Data Tail:", df.tail())  # Display updated tail
+            st.write("Updated Data Head:", df.head())  # Display updated head
+            st.write("Updated Data Tail:", df.tail())  # Display updated tail
 
         if st.sidebar.checkbox('Drop NA rows'):
             original_count = len(df)
