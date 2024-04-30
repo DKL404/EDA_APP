@@ -32,7 +32,7 @@ with st.sidebar.header('1. Upload your data'):
 # Display a snapshot of the data in the main screen.
 if df is not None and not df.empty:
     st.write("### First Records of Uploaded Data", df.head())
-    st.write("### Last Records of Uploaded Data", df.tail())
+
 
 # Data cleaning options
 if df is not None and not df.empty:
