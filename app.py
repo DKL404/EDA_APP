@@ -26,49 +26,50 @@ pr = None
 with st.sidebar.header('1. Upload your data'):
     uploaded_file = st.sidebar.file_uploader("Upload your input CSV or Excel file", type=["csv", "xlsx"])
     if uploaded_file:
-        df = pd.read_csv(uploaded_file) if uploaded_file.name.endswith('.csv') else pd.read_excel(uploaded_file)
-        st.sidebar.text("Data successfully uploaded!")  # Changed from st.sidebar.write to st.sidebar.text for clarity
+        # Assigning the uploaded file to session state
+        st.session_state.df = pd.read_csv(uploaded_file) if uploaded_file.name.endswith('.csv') else pd.read_excel(uploaded_file)
+        st.sidebar.text("Data successfully uploaded!")  # Indicate successful upload
 
-# Ensure df is defined (initialize as empty DataFrame if not)
+# Ensure df is defined in session state (initialize as empty DataFrame if not)
 if 'df' not in st.session_state:
     st.session_state.df = pd.DataFrame()
 
 # Display a snapshot of the data in the main screen.
 if st.session_state.df is not None and not st.session_state.df.empty:
     st.write("### First Records of Uploaded Data", st.session_state.df.head())
-    st.write("### Last Records of Uploaded Data", st.session_state.df.tail())  # Ensures tail is also displayed
+    st.write("### Last Records of Uploaded Data", st.session_state.df.tail())
 
 # Data cleaning options
-if df is not None and not df.empty:
+if st.session_state.df is not None and not st.session_state.df.empty:
     with st.sidebar.header('2. Clean your data'):
         # Remove duplicates
         if st.sidebar.checkbox('Remove duplicates'):
-            original_count = len(df)
-            df.drop_duplicates(inplace=True)
-            new_count = len(df)
+            original_count = len(st.session_state.df)
+            st.session_state.df.drop_duplicates(inplace=True)
+            new_count = len(st.session_state.df)
             st.sidebar.success(f"Duplicates removed! {original_count - new_count} rows dropped")
 
         # Drop NA rows
         if st.sidebar.checkbox('Drop NA rows'):
-            original_count = len(df)
-            df.dropna(inplace=True)
-            new_count = len(df)
+            original_count = len(st.session_state.df)
+            st.session_state.df.dropna(inplace=True)
+            new_count = len(st.session_state.df)
             st.sidebar.success(f"Missing values dropped! {original_count - new_count} rows dropped")
 
         # Convert data types
         if st.sidebar.checkbox('Convert data types'):
-            column_to_convert = st.sidebar.selectbox('Select column to convert', df.columns, key='col_to_convert')
+            column_to_convert = st.sidebar.selectbox('Select column to convert', st.session_state.df.columns, key='col_to_convert')
             new_type = st.sidebar.selectbox('Select new type', ['datetime', 'float', 'int', 'str'], key='new_type')
             if st.sidebar.button('Convert', key='convert'):
                 try:
-                    df[column_to_convert] = df[column_to_convert].astype(new_type)
+                    st.session_state.df[column_to_convert] = st.session_state.df[column_to_convert].astype(new_type)
                     st.sidebar.success(f"Column '{column_to_convert}' converted to {new_type}!")
                 except Exception as e:
                     st.sidebar.error(f"Error converting column: {e}")
 
         # Display updated data head and tail in the main page after any cleaning operation
-        st.write("Updated Data Head:", df.head())
-        st.write("Updated Data Tail:", df.tail())
+        st.write("Updated Data Head:", st.session_state.df.head())
+        st.write("Updated Data Tail:", st.session_state.df.tail())
 
 # Selecting report type and columns for EDA
 if df is not None and not df.empty:
