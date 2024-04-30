@@ -68,20 +68,20 @@ if st.session_state.df is not None and not st.session_state.df.empty:
     st.write("### Last Records of Uploaded Data", st.session_state.df.tail())
 
 # Selecting report type and columns for EDA
-if df is not None and not df.empty:
-    with st.sidebar.header('3. Customise Report'):
+if st.session_state.df is not None and not st.session_state.df.empty:
+    with st.sidebar.header('3. Customize Report'):
         report_type = st.sidebar.radio('Select Report Type', ['Explorative', 'Minimal'], key='report_type')
-        selected_columns = st.sidebar.multiselect('Select Columns for EDA', df.columns, key='selected_columns')
+        selected_columns = st.sidebar.multiselect('Select Columns for EDA', st.session_state.df.columns, key='selected_columns')
         if selected_columns:
-            df = df[selected_columns]
+            st.session_state.df = st.session_state.df[selected_columns]
 
 # Generate Profile Report button
-if df is not None and not df.empty:
+if st.session_state.df is not None and not st.session_state.df.empty:
     if st.sidebar.button('Generate Profile Report', key='generate_report'):
         if report_type == 'Explorative':
-            pr = ProfileReport(df, explorative=True)
+            pr = ProfileReport(st.session_state.df, explorative=True)
         else:  # This will default to 'Minimal' if no other option is selected
-            pr = ProfileReport(df, minimal=True)
+            pr = ProfileReport(st.session_state.df, minimal=True)
         
         # Display the report within the app
         st_profile_report(pr)
