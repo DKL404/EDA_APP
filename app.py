@@ -62,9 +62,9 @@ if df is not None and not df.empty:
                 except Exception as e:
                     st.sidebar.error(f"Error converting column: {e}")
 
-# Display updated data head and tail in the main page after any cleaning operation
-st.write("Updated Data Head:", df.head())
-st.write("Updated Data Tail:", df.tail())
+        # Display updated data head and tail in the main page after any cleaning operation
+        st.write("Updated Data Head:", df.head())
+        st.write("Updated Data Tail:", df.tail())
 
 
 # Selecting report type and columns for EDA
