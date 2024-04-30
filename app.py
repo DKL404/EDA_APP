@@ -34,11 +34,6 @@ with st.sidebar.header('1. Upload your data'):
 if 'df' not in st.session_state:
     st.session_state.df = pd.DataFrame()
 
-# Display a snapshot of the data in the main screen.
-if st.session_state.df is not None and not st.session_state.df.empty:
-    st.write("### First Records of Uploaded Data", st.session_state.df.head())
-    st.write("### Last Records of Uploaded Data", st.session_state.df.tail())
-
 # Data cleaning options
 if st.session_state.df is not None and not st.session_state.df.empty:
     with st.sidebar.header('2. Clean your data'):
@@ -67,9 +62,10 @@ if st.session_state.df is not None and not st.session_state.df.empty:
                 except Exception as e:
                     st.sidebar.error(f"Error converting column: {e}")
 
-        # Display updated data head and tail in the main page after any cleaning operation
-        st.write("Updated Data Head:", st.session_state.df.head())
-        st.write("Updated Data Tail:", st.session_state.df.tail())
+# Display a snapshot of the data in the main screen.
+if st.session_state.df is not None and not st.session_state.df.empty:
+    st.write("### First Records of Uploaded Data", st.session_state.df.head())
+    st.write("### Last Records of Uploaded Data", st.session_state.df.tail())
 
 # Selecting report type and columns for EDA
 if df is not None and not df.empty:
