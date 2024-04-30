@@ -94,21 +94,3 @@ if pr is not None:
             key='download_html_report'
         )
 
-st.info('Please follow the instructions in the sidebar to customise and generate your EDA Report.')
-
-# Check if the report has been generated to offer a download
-if pr is not None:
-    with st.sidebar:
-        st.header('***4. Download Report')
-        # Generate the HTML report and encode it
-        export = pr.to_html()
-        # Download button for the report
-        st.download_button(
-            label="Download Full Report",
-            data=export.encode('utf-8'),
-            file_name='profile_report.html',
-            mime='text/html',
-            key='download_html_report'
-        )
-
-st.info('Please follow the instructions in the sidebar to customise and generate your EDA Report.')
