@@ -37,22 +37,21 @@ if df is not None and not df.empty:
 # Data cleaning options
 if df is not None and not df.empty:
     with st.sidebar.header('2. Clean your data'):
+        # Remove duplicates
         if st.sidebar.checkbox('Remove duplicates'):
             original_count = len(df)
             df.drop_duplicates(inplace=True)
             new_count = len(df)
             st.sidebar.success(f"Duplicates removed! {original_count - new_count} rows dropped")
-            st.write("Updated Data Head:", df.head())  # Display updated head
-            st.write("Updated Data Tail:", df.tail())  # Display updated tail
 
+        # Drop NA rows
         if st.sidebar.checkbox('Drop NA rows'):
             original_count = len(df)
             df.dropna(inplace=True)
             new_count = len(df)
             st.sidebar.success(f"Missing values dropped! {original_count - new_count} rows dropped")
-            st.write("Updated Data Head:", df.head())  # Display updated head
-            st.write("Updated Data Tail:", df.tail())  # Display updated tail
 
+        # Convert data types
         if st.sidebar.checkbox('Convert data types'):
             column_to_convert = st.sidebar.selectbox('Select column to convert', df.columns, key='col_to_convert')
             new_type = st.sidebar.selectbox('Select new type', ['datetime', 'float', 'int', 'str'], key='new_type')
@@ -60,10 +59,13 @@ if df is not None and not df.empty:
                 try:
                     df[column_to_convert] = df[column_to_convert].astype(new_type)
                     st.sidebar.success(f"Column '{column_to_convert}' converted to {new_type}!")
-                    st.write("Updated Data Head:", df.head())  # Display updated head
-                    st.write("Updated Data Tail:", df.tail())  # Display updated tail
                 except Exception as e:
                     st.sidebar.error(f"Error converting column: {e}")
+
+        # Display updated data head and tail in the main page after any cleaning operation
+        st.write("Updated Data Head:", df.head())
+        st.write("Updated Data Tail:", df.tail())
+
 
 # Selecting report type and columns for EDA
 if df is not None and not df.empty:
