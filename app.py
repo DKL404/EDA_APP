@@ -22,9 +22,6 @@ This app is created in Streamlit using the **pandas-profiling** library.
 df = None
 pr = None
 
-import streamlit as st
-import pandas as pd
-
 # Upload data (CSV or Excel)
 with st.sidebar.header('1. Upload your data'):
     uploaded_file = st.sidebar.file_uploader("Upload your input CSV or Excel file", type=["csv", "xlsx"])
