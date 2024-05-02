@@ -33,7 +33,6 @@ numpy
 openpyxl
 packaging
 pandas
-pandas-profiling
 patsy
 phik
 pillow
