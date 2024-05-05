@@ -19,7 +19,7 @@ This experimental application has been created to automate and simplify Explorat
 
 # Refresh Button Text
 st.markdown('''
-If you want to reset the session at any point you use the '*Start Over*' button below 
+If you want to reset the session at any point you use the `*Start Over*` button below 
 ''')
 
 # Reset page option
