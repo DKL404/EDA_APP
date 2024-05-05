@@ -12,13 +12,22 @@ st.sidebar.image(logo_url)  # Adjust to fit
 st.markdown('''
 # **The EDA App**
 
-This app is created in Streamlit using the **pandas-profiling** library.
+This app is created in Streamlit using the **ydata-profiling** library.
 
 **Credit:** App built in `Python` + `Streamlit`
 ''')
 
+# Reset page option
+if st.button('Start Over'):
+    # Clear session state
+    st.session_state.clear()
+    # Reload the page
+    st.experimental_rerun()
+
 # Initialize an empty DataFrame and a None profile report at the start of the script
-df = None
+if 'df' not in st.session_state:
+    st.session_state.df = pd.DataFrame()
+
 pr = None
 
 # Upload data (CSV or Excel)
@@ -28,10 +37,6 @@ with st.sidebar.header('1. Upload your data'):
         # Assigning the uploaded file to session state
         st.session_state.df = pd.read_csv(uploaded_file) if uploaded_file.name.endswith('.csv') else pd.read_excel(uploaded_file)
         st.sidebar.text("Data successfully uploaded!")  # Indicate successful upload
-
-# Ensure df is defined in session state (initialize as empty DataFrame if not)
-if 'df' not in st.session_state:
-    st.session_state.df = pd.DataFrame()
 
 # Data cleaning options
 if st.session_state.df is not None and not st.session_state.df.empty:
@@ -44,7 +49,19 @@ if st.session_state.df is not None and not st.session_state.df.empty:
             st.sidebar.success(f"Duplicates removed! {original_count - new_count} rows dropped")
 
         # Drop NA rows
+            original_count = len(st.session_state.df)
+            st.session_state.df.drop_duplicates(inplace=True)
+            new_count = len(st.session_state.df)
+            st.sidebar.success(f"Duplicates removed! {original_count - new_count} rows dropped")
+
+        # Drop NA rows
         if st.sidebar.checkbox('Drop NA rows'):
+            original_count = len(st.session_state.df)
+            st.session_state.df.dropna(inplace=True)
+            new_count = len(st.session_state.df)
+            st.sidebar.success(f"Missing values dropped! {original_count - new_count} rows dropped")
+
+        # Convert data types
             original_count = len(st.session_state.df)
             st.session_state.df.dropna(inplace=True)
             new_count = len(st.session_state.df)
@@ -66,21 +83,25 @@ if st.session_state.df is not None and not st.session_state.df.empty:
     st.write("### First Records of Uploaded Data", st.session_state.df.head())
     st.write("### Last Records of Uploaded Data", st.session_state.df.tail())
 
+
 # Selecting report type and columns for EDA
 if st.session_state.df is not None and not st.session_state.df.empty:
-    with st.sidebar.header('3. Customize Report'):
+    with st.sidebar.header('3. Customise Report'):
         report_type = st.sidebar.radio('Select Report Type', ['Explorative', 'Minimal'], key='report_type')
         selected_columns = st.sidebar.multiselect('Select Columns for EDA', st.session_state.df.columns, key='selected_columns')
-        if selected_columns:
+    if selected_columns:
+            st.session_state.df = st.session_state.df[selected_columns]
             st.session_state.df = st.session_state.df[selected_columns]
 
 # Generate Profile Report button
 if st.session_state.df is not None and not st.session_state.df.empty:
+    st.sidebar.header('4. Generate Profile Report')
     if st.sidebar.button('Generate Profile Report', key='generate_report'):
         if report_type == 'Explorative':
             pr = ProfileReport(st.session_state.df, explorative=True)
         else:  # This will default to 'Minimal' if no other option is selected
             pr = ProfileReport(st.session_state.df, minimal=True)
+            
         
         # Display the report within the app
         st_profile_report(pr)
@@ -88,7 +109,7 @@ if st.session_state.df is not None and not st.session_state.df.empty:
 # Check if the report has been generated to offer a download
 if pr is not None:
     with st.sidebar:
-        st.header('4. Download Report')
+        st.header('5. Download Report')
         # Generate the HTML report and encode it
         export = pr.to_html()
         # Download button for the report
@@ -100,3 +121,17 @@ if pr is not None:
             key='download_html_report'
         )
 
+# Check if the user has performed any cleaning steps and the DataFrame is not empty
+if st.session_state.df is not None and not st.session_state.df.empty:
+    with st.sidebar:
+        st.header('6. Download Cleaned Data')
+        # Generate CSV file from cleaned DataFrame and encode it
+        cleaned_data = st.session_state.df.to_csv(index=False).encode('utf-8')
+        # Download button for the cleaned data
+        st.download_button(
+            label="Download Cleaned Data",
+            data=cleaned_data,
+            file_name='cleaned_data.csv',
+            mime='text/csv',
+            key='download_cleaned_data'
+        )
