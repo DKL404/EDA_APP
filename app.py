@@ -10,7 +10,7 @@ st.sidebar.image(logo_url)  # Adjust to fit
 
 # Web App Title
 st.markdown('''
-# **The EDA App**
+# **The Auto EDA App**
 
 This experimental application has been created to automate and simplify Exploratory Data Analysis (EDA). It utilises the **ydata-profiling** library and has been built using Streamlit in Python.
 
