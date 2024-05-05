@@ -17,6 +17,11 @@ This experimental application has been created to automate and simplify Explorat
 **Credit:** App built in `Python` + `Streamlit`
 ''')
 
+# Refresh Button Text
+st.markdown('''
+#If you want to reset the session at any point you use the *Start Over* button below 
+''')
+
 # Reset page option
 if st.button('Start Over'):
     # Clear session state
