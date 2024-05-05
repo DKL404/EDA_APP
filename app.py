@@ -128,13 +128,13 @@ if st.session_state.df is not None and not st.session_state.df.empty:
 
 # Example of a list of tuples with resource names and URLs
 resources = [
-    ("📗 Pandas Documentation", "https://pandas.pydata.org/pandas-docs/stable/"),
+    ("🐼 Pandas Documentation", "https://pandas.pydata.org/pandas-docs/stable/"),
     ("📘 Streamlit Documentation", "https://docs.streamlit.io/"),
-    ("🔍 Python Profiling", "https://github.com/pandas-profiling/pandas-profiling")
+    ("📈 Python Profiling", "https://github.com/pandas-profiling/pandas-profiling")
 ]
 
 
-st.sidebar.header("Useful Resources")
+st.sidebar.header("Useful Resources:")
 for name, url in resources:
     st.sidebar.markdown(f"[{name}]({url})", unsafe_allow_html=True)
 
