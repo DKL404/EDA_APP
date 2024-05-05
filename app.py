@@ -49,19 +49,7 @@ if st.session_state.df is not None and not st.session_state.df.empty:
             st.sidebar.success(f"Duplicates removed! {original_count - new_count} rows dropped")
 
         # Drop NA rows
-            original_count = len(st.session_state.df)
-            st.session_state.df.drop_duplicates(inplace=True)
-            new_count = len(st.session_state.df)
-            st.sidebar.success(f"Duplicates removed! {original_count - new_count} rows dropped")
-
-        # Drop NA rows
         if st.sidebar.checkbox('Drop NA rows'):
-            original_count = len(st.session_state.df)
-            st.session_state.df.dropna(inplace=True)
-            new_count = len(st.session_state.df)
-            st.sidebar.success(f"Missing values dropped! {original_count - new_count} rows dropped")
-
-        # Convert data types
             original_count = len(st.session_state.df)
             st.session_state.df.dropna(inplace=True)
             new_count = len(st.session_state.df)
@@ -83,14 +71,12 @@ if st.session_state.df is not None and not st.session_state.df.empty:
     st.write("### First Records of Uploaded Data", st.session_state.df.head())
     st.write("### Last Records of Uploaded Data", st.session_state.df.tail())
 
-
 # Selecting report type and columns for EDA
 if st.session_state.df is not None and not st.session_state.df.empty:
     with st.sidebar.header('3. Customise Report'):
         report_type = st.sidebar.radio('Select Report Type', ['Explorative', 'Minimal'], key='report_type')
         selected_columns = st.sidebar.multiselect('Select Columns for EDA', st.session_state.df.columns, key='selected_columns')
-    if selected_columns:
-            st.session_state.df = st.session_state.df[selected_columns]
+        if selected_columns:
             st.session_state.df = st.session_state.df[selected_columns]
 
 # Generate Profile Report button
@@ -101,7 +87,6 @@ if st.session_state.df is not None and not st.session_state.df.empty:
             pr = ProfileReport(st.session_state.df, explorative=True)
         else:  # This will default to 'Minimal' if no other option is selected
             pr = ProfileReport(st.session_state.df, minimal=True)
-            
         
         # Display the report within the app
         st_profile_report(pr)
