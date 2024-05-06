@@ -29,7 +29,7 @@ if st.button('Start Over'):
     # Reload the page
     st.experimental_rerun()
 
-# Initialize an empty DataFrame and a None profile report at the start of the script
+# Initialise an empty DataFrame and a None profile report at the start of the script
 if 'df' not in st.session_state:
     st.session_state.df = pd.DataFrame()
 
