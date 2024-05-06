@@ -131,6 +131,7 @@ resources = [
     ("🐼 Pandas Documentation", "https://pandas.pydata.org/pandas-docs/stable/"),
     ("📘 Streamlit Documentation", "https://docs.streamlit.io/"),
     ("📈 Python Profiling", "https://github.com/pandas-profiling/pandas-profiling")
+    ("📚 Auto EDA APP USER Guide", "https://github.com/DKL404/EDA_APP/blob/main/EDA%20App%20User%20Guide.pdf")
 ]
 
 
