@@ -130,7 +130,7 @@ if st.session_state.df is not None and not st.session_state.df.empty:
 resources = [
     ("🐼 Pandas Documentation", "https://pandas.pydata.org/pandas-docs/stable/"),
     ("📘 Streamlit Documentation", "https://docs.streamlit.io/"),
-    ("📈 Python Profiling", "https://github.com/pandas-profiling/pandas-profiling"),
+    ("📈 YDATA Profiling", "https://github.com/pandas-profiling/pandas-profiling"),
     ("📚 Auto EDA APP USER Guide", "https://github.com/DKL404/Resources/blob/a74be5e13d27a48f17096a77ee2db1662c41f482/EDA%20App%20User%20Guide.pdf")
 ]
 
