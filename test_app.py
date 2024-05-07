@@ -55,5 +55,3 @@ def test_download_report(app_test):
     button = app_test.find_element("button", key="download_html_report")
     button.click()
     assert button.is_downloaded()  # This method or property needs to be checked for download status
-
-# Add more tests as necessary to cover other parts of your application.
