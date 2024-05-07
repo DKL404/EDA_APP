@@ -62,6 +62,7 @@ The interface is divided into two main sections:
 ## 6. FAQs
 
 **Q: How is my data secure when using the Auto EDA App?**
+
 **A:**
 - **Secure Uploads:** All data uploaded to the app are transmitted over HTTPS, which encrypts your data to prevent unauthorised access during transmission.
 - **Data Handling Policies:** The application does not store any of your data permanently. Data files are temporarily held in memory only for the duration of the session and are automatically deleted once the session ends or when the user explicitly logs out or resets the session.
