@@ -127,7 +127,7 @@ if st.session_state.df is not None and not st.session_state.df.empty:
             key='download_cleaned_data'
         )
 
-# Example of a list of tuples with resource names and URLs
+# List of tuples with resource names and URLs
 resources = [
     ("🐼 Pandas Documentation", "https://pandas.pydata.org/pandas-docs/stable/"),
     ("📘 Streamlit Documentation", "https://docs.streamlit.io/"),
@@ -135,7 +135,7 @@ resources = [
     ("📚 Auto EDA APP USER Guide", "https://github.com/DKL404/Resources/blob/a74be5e13d27a48f17096a77ee2db1662c41f482/EDA%20App%20User%20Guide.pdf")
 ]
 
-
+# Sidebar Header and links
 st.sidebar.header("Useful Resources:")
 for name, url in resources:
     st.sidebar.markdown(f"[{name}]({url})", unsafe_allow_html=True)
