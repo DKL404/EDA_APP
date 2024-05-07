@@ -14,7 +14,7 @@ def test_upload_file(app_test):
     """Verify that a CSV or Excel file can be uploaded"""
     # Simulate file upload
     file_uploader = app_test.find_element("file_uploader")
-    with open("sample.csv", "rb") as file:
+    with open("Sample.csv", "rb") as file:
         file_uploader.upload(file)
     assert "Data successfully uploaded!" in app_test.text
 
