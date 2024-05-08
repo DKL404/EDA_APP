@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 import streamlit as st
-from ydata_profiling import ProfileReport
+#from ydata_profiling import ProfileReport
 from streamlit_pandas_profiling import st_profile_report
 
 # Display a logo from a URL or local path at the top of the sidebar
@@ -24,7 +24,7 @@ st.markdown('''
 ''')
 
 # Reset page option
-if st.button('Start Over'):
+if st.button('Start Over', key='Start Over'):
     # Clear session state
     st.session_state.clear()
     # Reload the page
@@ -48,7 +48,7 @@ with st.sidebar.header('1. Upload your data'):
 if st.session_state.df is not None and not st.session_state.df.empty:
     with st.sidebar.header('2. Clean your data'):
         # Remove duplicates
-        if st.sidebar.checkbox('Remove duplicates'):
+        if st.sidebar.checkbox(label='Remove duplicates', key='RD'):
             original_count = len(st.session_state.df)
             st.session_state.df.drop_duplicates(inplace=True)
             new_count = len(st.session_state.df)
@@ -90,9 +90,9 @@ if st.session_state.df is not None and not st.session_state.df.empty:
     st.sidebar.header('4. Generate Profile Report')
     if st.sidebar.button('Generate Profile Report', key='generate_report'):
         if report_type == 'Explorative':
-            pr = ProfileReport(st.session_state.df, explorative=True)
+            pr = st_profile_report(st.session_state.df, explorative=True)
         else:  # This will default to 'Minimal' if no other option is selected
-            pr = ProfileReport(st.session_state.df, minimal=True)
+            pr = st_profile_report(st.session_state.df, minimal=True)
         
         # Display the report within the app
         st_profile_report(pr)
