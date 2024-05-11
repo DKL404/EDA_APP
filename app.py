@@ -135,7 +135,6 @@ resources = [
     ("📈 YDATA Profiling", "https://github.com/pandas-profiling/pandas-profiling"),
     ("📚 Auto EDA APP USER Guide", "https://github.com/DKL404/Resources/blob/a74be5e13d27a48f17096a77ee2db1662c41f482/EDA%20App%20User%20Guide.pdf"),
     ("🐲 Pokemon Data Set", "https://github.com/DKL404/Datasets/blob/6ae16b0222124251c7b695cfe70cedf2e4adbd0b/Pokemon.csv"),
-    ("🎬 Netflix Title Data Set", "https://github.com/DKL404/Datasets/blob/6ae16b0222124251c7b695cfe70cedf2e4adbd0b/netflix_titles.csv"),
     ("💾 More Datasets!", "https://github.com/DKL404/Datasets/tree/main"),
     ("Github Repo for EDA App", "https://github.com/DKL404/EDA_APP")
     
