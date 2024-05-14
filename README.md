@@ -26,7 +26,7 @@ The app is available online at [https://exe2003dkleda.streamlit.app/](https://ex
 
 The interface is divided into two main sections:
 - **Sidebar**: Where you upload data, select cleaning options, and generate EDA reports.
-- **Main Area**: Displays data previews, EDA reports, and download buttons for reports and cleaned data.
+- **Main Area**: Displays data previewsa and EDA reports once generated.
 
 ## 4. How to Use the App
 
