@@ -23,7 +23,7 @@ kiwisolver
 llvmlite
 markdown-it-py
 MarkupSafe
-matplotlib==3.2.2
+matplotlib==3.5.1
 mdurl
 missingno
 multimethod
