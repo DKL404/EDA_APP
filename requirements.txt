@@ -28,7 +28,6 @@ mdurl
 missingno
 multimethod
 networkx
-numba==0.52.0
 numpy
 openpyxl
 packaging
