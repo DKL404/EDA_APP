@@ -28,7 +28,7 @@ mdurl
 missingno
 multimethod
 networkx
-numpy
+numpy<2.0
 openpyxl
 packaging
 pandas
@@ -37,6 +37,7 @@ phik
 pillow
 protobuf
 pyarrow
+pybind11>=2.12
 pydantic
 pydantic_core
 pydeck
