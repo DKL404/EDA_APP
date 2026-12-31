@@ -42,7 +42,7 @@ The interface is divided into two main sections:
 - Next, choose the new file type and select the convert button:
 - Once selected, the app will advise if the conversion has been successful as follows:
 
-### Generating EDA Reports:
+### Generating EDA Reports: 
 - Select the type of report you wish to generate (Explorative or Minimal).
 - You can also specify particular columns you would like the EDA report to focus on with “Select Column for EDA”.
 - Next, Click on 'Generate Report' to process your data and view the report in the main area.
